@@ -45,7 +45,7 @@
       slots=await res.json(); if(!Array.isArray(slots)) throw Error();
       if(initial && slots.length && !slots.some(s=>s.branch===branch.value)) branch.value=slots[0].branch;
       doctors();
-    } catch { slots=[];doctors();status.textContent='Онлайн-расписание недоступно. Позвоните в клинику.'; }
+    } catch { slots=[];doctors();status.textContent='Онлайн-расписание недоступно. Позвоните: 8 (4236) 60-48-48.'; }
   }
   branch.onchange=doctors;doctor.onchange=months;month.onchange=()=>{selected='';render();};
   time.onchange=()=>{submit.disabled=!time.value || busy;};
