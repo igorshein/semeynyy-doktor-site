@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#daeffb"/><stop offset="1" stop-color="#abdddf"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#b8edf0"/><stop offset=".46" stop-color="#fff"/><stop offset=".5" stop-color="#d9f2f3"/><stop offset="1" stop-color="#9fcad8"/></linearGradient>
+  </defs>
+  <rect width="560" height="380" rx="28" fill="url(#bg)"/>
+  <path d="M0 282Q142 208 287 263T560 220v160H0" fill="#fff" opacity=".28"/>
+  <g transform="rotate(-9 236 191)">
+    <rect x="136" y="69" width="209" height="267" rx="17" fill="#166695" opacity=".13"/>
+    <rect x="128" y="60" width="209" height="267" rx="17" fill="#195781"/>
+    <rect x="139" y="72" width="187" height="242" rx="10" fill="#fffdf6"/>
+    <rect x="191" y="50" width="82" height="32" rx="10" fill="#41aaac"/>
+    <path d="M162 117h74m-74 13h112" stroke="#316581" stroke-width="6" stroke-linecap="round"/>
+    <g fill="none" stroke="#27a491" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="m161 166 6 6 12-16m-18 52 6 6 12-16m-18 52 6 6 12-16"/></g>
+    <path d="M195 167h94m-94 42h75m-75 42h84" stroke="#b8d3d9" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(29 393 195)">
+    <path d="M392 136v67" stroke="#527c92" stroke-width="9"/>
+    <rect x="384" y="178" width="17" height="126" rx="8" fill="#23878b"/>
+    <ellipse cx="392" cy="113" rx="37" ry="43" fill="url(#glass)" stroke="#5b8498" stroke-width="7"/>
+  </g>
+</svg>

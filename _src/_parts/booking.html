@@ -1,0 +1,13 @@
+<form id="booking-form">
+  <div class="field"><label for="bk-branch">Филиал</label><select id="bk-branch"><option>ул. Пирогова, 48</option><option>проспект Мира, 22/1</option></select></div>
+  <div class="field"><label for="bk-doctor">Специалист</label><select id="bk-doctor"><option value="">Любой специалист</option></select></div>
+  <div class="field"><label for="bk-month">Месяц приёма</label><select id="bk-month"></select></div>
+  <div id="bk-calendar" aria-label="Даты приёма"></div>
+  <div class="field"><label for="bk-time">Свободное время · Находка</label><select id="bk-time" required disabled></select></div>
+  <div class="field"><label for="bk-name">Ваше имя</label><input id="bk-name" required minlength="2" maxlength="100" autocomplete="name"></div>
+  <div class="field"><label for="bk-phone">Телефон</label><input type="tel" id="bk-phone" required autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
+  <p><label><input type="checkbox" id="bk-agree" required> Согласен на <a href="about.html#policy">обработку персональных данных</a></label></p>
+  <button class="btn btn--block" id="bk-submit" type="submit" disabled>Подтвердить запись</button>
+  <p id="bk-status" role="status" aria-live="polite">Для просмотра расписания нужен JavaScript.</p>
+</form>
+<script defer src="assets/js/booking.js"></script>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /*?utm_
+Host: https://semeynyy-doktor.ru
+Sitemap: https://semeynyy-doktor.ru/sitemap.xml
