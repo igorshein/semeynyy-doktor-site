@@ -254,6 +254,7 @@ p:last-child { margin-bottom: 0; }
 .logo__sub { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); font-weight: 600; }
 
 .nav { margin-left: auto; }
+.nav__cta-mobile { display: none; }
 .nav__list { display: flex; align-items: center; gap: 4px; }
 .nav__link {
   display: block;
