@@ -22,6 +22,14 @@
   }
 
   if (burger && nav) {
+    var closeBtn = document.createElement('button');
+    closeBtn.className = 'nav__close';
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Закрыть меню');
+    closeBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    closeBtn.addEventListener('click', closeMenu);
+    nav.appendChild(closeBtn);
+
     burger.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       burger.classList.toggle('is-open', open);

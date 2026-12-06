@@ -1,7 +1,7 @@
 (() => {
   const el = id => document.getElementById('bk-' + id);
   const branch = el('branch'), doctor = el('doctor'), month = el('month'), time = el('time');
-  const status = el('status'), calendar = el('calendar'), submit = el('submit');
+  const status = el('status'), calendar = el('calendar'), submit = el('submit'), demoNote = el('demo');
   let slots = [], selected = '', busy = false, demo = false;
   const phoneText = '8 (4236) 60-48-48';
   const date = s => new Date(s + 'T12:00:00');
@@ -58,8 +58,8 @@
       const res=await fetch('api/slots',{cache:'no-store'}); if(!res.ok) throw Error();
       slots=await res.json(); if(!Array.isArray(slots)) throw Error();
       if(initial && slots.length && !slots.some(s=>s.branch===branch.value)) branch.value=slots[0].branch;
-      demo=false; doctors();
-    } catch { demo=true; slots=demoSlots(); doctors(); }
+      demo=false; doctors(); if(demoNote) demoNote.hidden=true;
+    } catch { demo=true; slots=demoSlots(); doctors(); if(demoNote) demoNote.hidden=false; }
     form.noValidate = demo;
   }
   branch.onchange=()=>{if(demo)slots=demoSlots();doctors();};doctor.onchange=months;month.onchange=()=>{selected='';render();};

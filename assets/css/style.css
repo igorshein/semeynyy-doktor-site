@@ -1236,5 +1236,168 @@ html { scroll-padding-top: 86px; }
   .patient-routes a::after { right:8px; font-size:.8rem; }
   .patient-routes strong { font-size:1rem; }
   .site-header { backdrop-filter:none; }
-  .site-header:has(.nav.is-open) { z-index:98; }
 }
+
+/* ===== Правки после визуального аудита ===== */
+
+/* Шапка: действия прижаты вправо и на мобильном */
+@media (max-width: 1080px) {
+  .navbar__actions { margin-left: auto; }
+  .burger.is-open { visibility: hidden; }
+}
+
+/* Внутренние страницы: фотополоса в шапке */
+.page-head { position: relative; overflow: hidden; }
+.page-head .container { position: relative; z-index: 1; }
+.page-head__media { position: absolute; inset: 0 0 0 52%; }
+.page-head__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.page-head__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0a2444 0%, rgba(10,36,68,.86) 16%, rgba(10,36,68,.34) 62%, rgba(10,36,68,.12) 100%);
+}
+.page-head h1 { max-width: 15em; }
+.page-head p { max-width: 38em; }
+@media (max-width: 920px) {
+  .page-head__media { inset: 0 0 0 60%; }
+  .page-head__media img { object-position: center 45%; }
+}
+@media (max-width: 720px) {
+  .page-head__media { display: none; }
+}
+
+/* Карточки врачей: одинаковая высота и аккуратный кадр */
+.doctor { display: flex; flex-direction: column; height: 100%; }
+.doctor__portrait { aspect-ratio: 1; object-fit: cover; object-position: center 18%; }
+.doctor__body { flex: 1; display: flex; flex-direction: column; }
+.doctor__link { margin-top: auto; padding-top: 10px; font-size: .82rem; font-weight: 600; }
+.doctor__link a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 2px; }
+.doctor__monogram {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 18% 10%, rgba(99,179,247,.34), transparent 55%),
+    linear-gradient(160deg, #10457f, #0a2444);
+  color: #fff;
+}
+.doctor__monogram b { font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 800; letter-spacing: .04em; line-height: 1; }
+.doctor__monogram small {
+  position: absolute; left: 0; right: 0; bottom: 16px;
+  text-align: center; font-size: .68rem; letter-spacing: .15em;
+  text-transform: uppercase; color: #a9c9e8;
+}
+.doctor__monogram::after {
+  content: ""; position: absolute; inset: auto -30% -55% -30%; height: 80%;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.16);
+}
+
+/* Главный врач: именная карточка вместо пустого портрета */
+.lead-doctor {
+  display: grid;
+  grid-template-columns: minmax(210px, .78fr) minmax(0, 1.7fr);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.lead-doctor__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 40px 24px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 80% at 20% 12%, rgba(99,179,247,.34), transparent 55%),
+    linear-gradient(160deg, #10457f, #0a2444);
+}
+.lead-doctor__mark b { font-size: clamp(3.6rem, 6vw, 5.6rem); font-weight: 800; letter-spacing: .02em; line-height: 1; }
+.lead-doctor__mark span {
+  position: absolute; left: 0; right: 0; bottom: 26px;
+  text-align: center; font-size: .7rem; letter-spacing: .16em;
+  text-transform: uppercase; color: #a9c9e8;
+}
+.lead-doctor__mark::after {
+  content: ""; position: absolute; inset: auto -28% -45% -28%; height: 72%;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.16);
+}
+.lead-doctor__body { padding: clamp(26px, 4vw, 48px); }
+.lead-doctor__body h2 { margin-bottom: 10px; }
+.lead-doctor__body ul { margin: 18px 0 22px; padding-left: 18px; color: var(--ink-soft); font-size: .95rem; line-height: 1.6; }
+@media (max-width: 720px) {
+  .lead-doctor { grid-template-columns: 1fr; }
+  .lead-doctor__mark { min-height: 190px; padding: 26px; }
+}
+
+/* Галерея: ровные кадры без портретной мешанины */
+.gallery-shot img { aspect-ratio: 4 / 3; object-position: center 40%; }
+.gallery-cta {
+  display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  padding: clamp(22px, 3vw, 30px);
+  border-radius: var(--radius);
+  color: #dbeaf8;
+  background: linear-gradient(150deg, #0f57b5, #0a2444);
+}
+.gallery-cta h3 { color: #fff; margin: 0; }
+.gallery-cta p { margin: 0; color: #bfd7ee; font-size: .93rem; }
+.gallery-cta .btn { align-self: flex-start; margin-top: 6px; }
+
+/* Форма записи: понятный демонстрационный режим */
+.booking-demo {
+  margin: 0 0 16px;
+  padding: 13px 15px;
+  border: 1px solid #f0cf9a;
+  border-radius: 12px;
+  background: #fff7ea;
+  color: #6b4400;
+  font-size: .89rem;
+  line-height: 1.5;
+}
+.booking-demo b { color: #533500; }
+.booking-demo a { color: #8a5300; text-decoration: underline; }
+.field input, .field select, .field textarea { background: #fff; }
+#bk-calendar button { min-height: 40px; }
+
+/* Крестик закрытия мобильного меню */
+.burger.is-open { position: relative; }
+.burger.is-open span:nth-child(1),
+.burger.is-open span:nth-child(3) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.burger.is-open span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
+.burger.is-open span:nth-child(2) { opacity: 0; }
+
+/* Списки в карточке главного врача */
+.lead-doctor__body ul { list-style: disc; }
+.lead-doctor__body li::marker { color: var(--blue-500); }
+
+/* Мобильное меню: собственная кнопка закрытия и чистый фон */
+.nav__close { display: none; }
+.nav.is-open .nav__close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy-800);
+  cursor: pointer;
+}
+.site-header:has(.nav.is-open) { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; }
+.site-header:has(.nav.is-open) .topbar,
+.site-header:has(.nav.is-open) .logo { visibility: hidden; }
+.site-header:has(.nav.is-open) { z-index: 98; }
