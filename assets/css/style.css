@@ -258,10 +258,11 @@ p:last-child { margin-bottom: 0; }
 .nav__list { display: flex; align-items: center; gap: 4px; }
 .nav__link {
   display: block;
-  padding: 9px 13px;
+  padding: 9px 11px;
   border-radius: 10px;
   font-weight: 600;
   font-size: 0.93rem;
+  white-space: nowrap;
   color: var(--ink);
   transition: background var(--tr), color var(--tr);
 }
@@ -1401,3 +1402,57 @@ html { scroll-padding-top: 86px; }
 .site-header:has(.nav.is-open) .topbar,
 .site-header:has(.nav.is-open) .logo { visibility: hidden; }
 .site-header:has(.nav.is-open) { z-index: 98; }
+
+/* ===== Запись: отдельная страница и блок на главной ===== */
+.booking-steps { list-style: none; counter-reset: step; margin: 22px 0 24px; padding: 0; display: grid; gap: 14px; }
+.booking-steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; align-items: start; }
+.booking-steps li::before {
+  content: counter(step);
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--ice-100); color: var(--blue-700);
+  font-weight: 800; font-size: .9rem;
+  grid-row: span 2;
+}
+.booking-steps b { display: block; color: var(--navy-800); font-size: .98rem; }
+.booking-steps span { display: block; color: var(--ink-soft); font-size: .9rem; line-height: 1.5; }
+
+.booking-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, .7fr);
+  gap: clamp(22px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #fff, #f2f8ff 70%);
+  box-shadow: var(--shadow-sm);
+}
+.booking-callout h2 { margin-bottom: 10px; }
+.booking-callout p { color: var(--ink-soft); }
+.booking-callout p:last-child { margin-bottom: 0; }
+.booking-callout__actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.booking-callout__actions .btn { justify-content: center; }
+@media (max-width: 720px) {
+  .booking-callout { grid-template-columns: 1fr; }
+}
+
+/* Навигация: семь пунктов должны помещаться до мобильного брейкпоинта */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .nav__link { padding: 9px 9px; font-size: .89rem; }
+  .nav__list { gap: 1px; }
+  .navbar__actions { gap: 10px; }
+}
+
+/* Блок записи на главной: текст и форма выровнены по верху */
+#zapis .visit-booking { align-items: start; }
+
+/* На главной текстовая колонка следует за прокруткой длинной формы */
+@media (min-width: 921px) {
+  #zapis .visit-booking > div:first-child { position: sticky; top: 112px; align-self: start; }
+}
+
+/* На планшете блоки записи — в одну колонку */
+@media (max-width: 920px) {
+  #booking .grid--2, #zapis .visit-booking { grid-template-columns: 1fr; }
+}

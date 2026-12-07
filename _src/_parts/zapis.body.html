@@ -1,0 +1,73 @@
+<section class="page-head">
+  <div class="page-head__media" aria-hidden="true">
+    <img src="assets/img/clinic-reception.webp" alt="" width="864" height="1248" style="object-position:center 34%">
+  </div>
+  <div class="container">
+    <ul class="breadcrumbs">
+      <li><a href="index.html">Главная</a></li>
+      <li aria-current="page">Запись на приём</li>
+    </ul>
+    <h1>Запись на приём</h1>
+    <p>Выберите филиал, специалиста, дату и свободное время. Подтверждение приходит по телефону — администратор уточнит детали и ответит на вопросы.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+      <a class="btn btn--light" href="#booking">Выбрать время</a>
+      <a class="btn btn--outline-light" href="tel:+74236604848">8 (4236) 60-48-48</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ice" id="booking">
+  <div class="container">
+    <div class="grid grid--2" style="gap:clamp(24px,4vw,52px);align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Онлайн-запись</span>
+        <h2>Свободное время</h2>
+        <p class="lead">Календарь показывает только реальные свободные интервалы. Если нужного времени нет — позвоните, администратор подберёт ближайшее окно или поставит в лист ожидания.</p>
+        <ol class="booking-steps">
+          <li><b>Филиал и врач</b><span>Выберите удобный адрес или оставьте «Любой специалист».</span></li>
+          <li><b>Дата и время</b><span>В календаре видны только свободные интервалы.</span></li>
+          <li><b>Подтверждение</b><span>Администратор перезвонит и уточнит детали визита.</span></li>
+        </ol>
+        <div class="card" style="margin-top:22px;background:linear-gradient(150deg,#0f57b5,#0a2444);color:#dbeaf8;border:0">
+          <h3 style="color:#fff">Нужна помощь сейчас?</h3>
+          <p style="color:#bfd7ee;margin-bottom:14px">При острой боли, травме или сколах звоните напрямую — примем в день обращения.</p>
+          <a class="btn btn--light" href="tel:+74236604848">8 (4236) 60-48-48</a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="card booking-card" style="padding:clamp(22px,3vw,34px)">
+          <h3 style="margin-bottom:16px">Выберите время</h3>
+          <p class="booking-demo" id="bk-demo" hidden><b>Демо-режим.</b> Свободные даты показаны для примера — запись не сохраняется. Чтобы забронировать время, <a href="tel:+74236604848">позвоните нам</a>.</p>
+          <form id="booking-form">
+  <div class="field"><label for="bk-branch">Филиал</label><select id="bk-branch"><option>ул. Пирогова, 48</option><option>проспект Мира, 22/1</option></select></div>
+  <div class="field"><label for="bk-doctor">Специалист</label><select id="bk-doctor"><option value="">Любой специалист</option></select></div>
+  <div class="field"><label for="bk-month">Месяц приёма</label><select id="bk-month"></select></div>
+  <div id="bk-calendar" aria-label="Даты приёма"></div>
+  <div class="field"><label for="bk-time">Свободное время · Находка</label><select id="bk-time" required disabled></select></div>
+  <div class="field"><label for="bk-name">Ваше имя</label><input id="bk-name" required minlength="2" maxlength="100" autocomplete="name"></div>
+  <div class="field"><label for="bk-phone">Телефон</label><input type="tel" id="bk-phone" required autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
+  <p><label><input type="checkbox" id="bk-agree" required> Согласен на <a href="about.html#policy">обработку персональных данных</a></label></p>
+  <button class="btn btn--block" id="bk-submit" type="submit" disabled>Подтвердить запись</button>
+  <p id="bk-status" role="status" aria-live="polite">Для просмотра расписания нужен JavaScript.</p>
+</form>
+<script defer src="assets/js/booking.js"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Перед визитом</span>
+      <h2>Что взять с собой</h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="card"><h3>Документы</h3><p>Паспорт для оформления договора. Для ребёнка — свидетельство о рождении и полис.</p></div>
+      <div class="card"><h3>Снимки и заключения</h3><p>Если уже делали КТ, ОПТГ или лечились в другой клинике — возьмите снимки: это сэкономит время и деньги.</p></div>
+      <div class="card"><h3>Список лекарств</h3><p>Сообщите врачу о препаратах, которые принимаете постоянно, и об аллергиях — это влияет на план лечения.</p></div>
+    </div>
+  </div>
+</section>

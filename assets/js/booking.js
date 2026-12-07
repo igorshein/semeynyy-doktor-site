@@ -2,6 +2,8 @@
   const el = id => document.getElementById('bk-' + id);
   const branch = el('branch'), doctor = el('doctor'), month = el('month'), time = el('time');
   const status = el('status'), calendar = el('calendar'), submit = el('submit'), demoNote = el('demo');
+  const form = document.getElementById('booking-form');
+  if (!form || !branch || !calendar || !status) return;
   let slots = [], selected = '', busy = false, demo = false;
   const phoneText = '8 (4236) 60-48-48';
   const date = s => new Date(s + 'T12:00:00');
@@ -52,7 +54,6 @@
     months();
   }
   async function load(initial=false) {
-    const form = document.getElementById('booking-form');
     try {
       if(location.protocol==='file:') throw Error();
       const res=await fetch('api/slots',{cache:'no-store'}); if(!res.ok) throw Error();
@@ -64,7 +65,7 @@
   }
   branch.onchange=()=>{if(demo)slots=demoSlots();doctors();};doctor.onchange=months;month.onchange=()=>{selected='';render();};
   time.onchange=()=>{submit.disabled=!time.value || busy;};
-  document.getElementById('booking-form').onsubmit=async e=>{
+  form.onsubmit=async e=>{
     e.preventDefault(); const slot=slots.find(s=>String(s.id)===time.value);
     const phone='+'+el('phone').value.replace(/\D/g,'').replace(/^8/,'7');
     if(busy||!slot)return;
